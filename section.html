@@ -14,9 +14,10 @@
 <style>
 .section-layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.section-fields{display:grid;gap:.65rem;margin-block:1rem}.section-fields label{display:grid;grid-template-columns:1fr minmax(5rem,8rem) auto;gap:.5rem;align-items:center}.section-fields input,select{min-width:0;min-height:44px;font:inherit}.section-layout figure{margin:0;min-width:0}.section-layout svg{display:block;width:100%;max-width:390px;margin:auto;height:auto}.section-results{overflow-wrap:anywhere}.section-results table{min-width:0;table-layout:fixed}.section-results th{width:27%}.section-results small{display:block}.section-link{display:inline-block;padding:.65rem 1rem;border:1px solid currentColor;border-radius:.4rem}.section-link[hidden]{display:none}@media(max-width:660px){.section-layout{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
-<header class="wrap"><p class="brand">はりの実験室</p><nav aria-label="サイト内"><a href="./">トップ</a> <a href="formulas.html">公式集</a> <a href="calc.html">計算ページ</a></nav></header>
+<header class="lab-header"><div class="lab-frame"><a class="lab-brand" href="./">計算ラボ</a><nav class="lab-links" aria-label="メインナビゲーション"><a href="./">トップ</a><a href="calc.html">梁計算</a><a href="section.html" aria-current="page">断面性能</a><a href="formulas.html">公式集</a><a href="examples/">計算例</a><a href="guide.html">使い方</a><a href="faq.html">FAQ</a></nav></div></header>
 <main class="wrap">
 <h1>断面性能計算</h1>
 <p class="notice">学習用です。実際の構造設計や安全判断には使用しないでください。</p>
@@ -32,6 +33,6 @@
 <p>x軸は水平、y軸は鉛直です。強軸は I が大きい軸です。断面係数は左右・上下のうち図心から遠い縁までの距離 c を使います。円形でない中空断面と形鋼の角Rは省略します。梁の計算では水平軸まわりの曲げを扱います。</p>
 <table><thead><tr><th scope="col">項目</th><th scope="col">結果と計算式</th></tr></thead><tbody id="results"></tbody></table>
 </section></main>
-<footer class="wrap"><a href="./">トップへ戻る</a> · <a href="formulas.html">公式集</a></footer>
+<footer class="lab-footer"><div class="lab-frame"><nav class="lab-links" aria-label="フッターナビゲーション"><a href="./">トップ</a><a href="calc.html">梁計算</a><a href="section.html" aria-current="page">断面性能</a><a href="formulas.html">公式集</a><a href="examples/">計算例</a><a href="guide.html">使い方</a><a href="faq.html">FAQ</a></nav><p>運営者 <a href="https://github.com/keisan-lab">計算ラボ（keisan-lab）</a> <span aria-hidden="true">·</span> <a href="https://github.com/keisan-lab/hari-lab-home/issues">お問い合わせ・不具合報告（GitHub Issues）</a> <span aria-hidden="true">·</span> <a href="privacy.html">プライバシーポリシー</a></p></div></footer>
 <script src="section.js" defer></script>
 </body></html>
