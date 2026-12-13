@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://takahideasato-web.github.io/hari-lab-home/sitemap.xml
+Sitemap: https://keisan-lab.github.io/hari-lab-home/sitemap.xml
