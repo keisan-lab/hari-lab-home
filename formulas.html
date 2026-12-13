@@ -17,6 +17,7 @@
 <meta property="og:image:alt" content="はりの実験室と、荷重でたわむ梁の図">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://keisan-lab.github.io/hari-lab-home/share-card.png">
+<style>.beam-example{margin:0 0 1rem}.beam-example svg{display:block;width:100%;max-width:360px;height:auto}</style>
 </head>
 <body>
 <header class="wrap">
@@ -80,6 +81,20 @@
   <p>数値は計算ページの表示桁に丸めています。計算ページはたわみを評価点で比較し、最大値が同じ位置が複数ある場合も代表の1点を表示します。</p>
   <section class="panel" id="simple-center">
     <h3>単純支持・中央集中荷重</h3>
+    <figure class="beam-example">
+      <svg viewBox="0 0 360 146" width="360" height="146" role="img" aria-label="単純支持・中央集中荷重の支点と荷重の模式図" font-family="system-ui, sans-serif" font-size="14">
+        <rect width="360" height="146" rx="9" fill="#f1f6fb"/>
+        <path d="M36 64H324" stroke="#203a52" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36.0 67l-11 16h22Z M23.0 86h26" fill="none" stroke="#1a5b88" stroke-width="2"/>
+        <path d="M324 67l-11 16h22Z M311 92h26" fill="none" stroke="#1a5b88" stroke-width="2"/>
+        <circle cx="319" cy="87.5" r="2.5" fill="none" stroke="#1a5b88" stroke-width="1.5"/>
+        <circle cx="329" cy="87.5" r="2.5" fill="none" stroke="#1a5b88" stroke-width="1.5"/>
+        <path d="M180 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <text x="180" y="22" text-anchor="middle" fill="#203a52">P</text>
+        <path d="M36 94v10m0-5h288m0-5v10" fill="none" stroke="#52667b"/>
+        <text x="180" y="122" text-anchor="middle" fill="#203a52">L</text>
+      </svg>
+    </figure>
     <p>P = 1 kN</p>
     <ul>
       <li>反力：左右：1/2 = 0.500 kN</li>
@@ -90,6 +105,27 @@
   </section>
   <section class="panel" id="simple-spread">
     <h3>単純支持・全長等分布荷重</h3>
+    <figure class="beam-example">
+      <svg viewBox="0 0 360 146" width="360" height="146" role="img" aria-label="単純支持・全長等分布荷重の支点と荷重の模式図" font-family="system-ui, sans-serif" font-size="14">
+        <rect width="360" height="146" rx="9" fill="#f1f6fb"/>
+        <path d="M36 64H324" stroke="#203a52" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36.0 67l-11 16h22Z M23.0 86h26" fill="none" stroke="#1a5b88" stroke-width="2"/>
+        <path d="M324 67l-11 16h22Z M311 92h26" fill="none" stroke="#1a5b88" stroke-width="2"/>
+        <circle cx="319" cy="87.5" r="2.5" fill="none" stroke="#1a5b88" stroke-width="1.5"/>
+        <circle cx="329" cy="87.5" r="2.5" fill="none" stroke="#1a5b88" stroke-width="1.5"/>
+        <path d="M36 31H324" stroke="#a32749" stroke-width="2"/>
+        <path d="M36 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M84 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M132 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M180 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M228 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M276 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M324 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <text x="180" y="22" text-anchor="middle" fill="#203a52">w</text>
+        <path d="M36 94v10m0-5h288m0-5v10" fill="none" stroke="#52667b"/>
+        <text x="180" y="122" text-anchor="middle" fill="#203a52">L</text>
+      </svg>
+    </figure>
     <p>w = 1 kN/m</p>
     <ul>
       <li>反力：左右：1 × 2/2 = 1.000 kN</li>
@@ -100,6 +136,17 @@
   </section>
   <section class="panel" id="cantilever-tip">
     <h3>片持ち・先端集中荷重</h3>
+    <figure class="beam-example">
+      <svg viewBox="0 0 360 146" width="360" height="146" role="img" aria-label="片持ち・先端集中荷重の支点と荷重の模式図" font-family="system-ui, sans-serif" font-size="14">
+        <rect width="360" height="146" rx="9" fill="#f1f6fb"/>
+        <path d="M36 64H324" stroke="#203a52" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36.0 44V88 M36.0 45l-9 7 M36.0 53l-9 7 M36.0 61l-9 7 M36.0 69l-9 7 M36.0 77l-9 7" stroke="#203a52"/>
+        <path d="M324 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <text x="324" y="22" text-anchor="middle" fill="#203a52">P</text>
+        <path d="M36 94v10m0-5h288m0-5v10" fill="none" stroke="#52667b"/>
+        <text x="180" y="122" text-anchor="middle" fill="#203a52">L</text>
+      </svg>
+    </figure>
     <p>P = 1 kN</p>
     <ul>
       <li>反力：左：1.000 kN、−1 × 2 = −2.000 kN·m</li>
@@ -110,6 +157,24 @@
   </section>
   <section class="panel" id="cantilever-spread">
     <h3>片持ち・全長等分布荷重</h3>
+    <figure class="beam-example">
+      <svg viewBox="0 0 360 146" width="360" height="146" role="img" aria-label="片持ち・全長等分布荷重の支点と荷重の模式図" font-family="system-ui, sans-serif" font-size="14">
+        <rect width="360" height="146" rx="9" fill="#f1f6fb"/>
+        <path d="M36 64H324" stroke="#203a52" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36.0 44V88 M36.0 45l-9 7 M36.0 53l-9 7 M36.0 61l-9 7 M36.0 69l-9 7 M36.0 77l-9 7" stroke="#203a52"/>
+        <path d="M36 31H324" stroke="#a32749" stroke-width="2"/>
+        <path d="M36 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M84 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M132 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M180 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M228 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M276 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M324 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <text x="180" y="22" text-anchor="middle" fill="#203a52">w</text>
+        <path d="M36 94v10m0-5h288m0-5v10" fill="none" stroke="#52667b"/>
+        <text x="180" y="122" text-anchor="middle" fill="#203a52">L</text>
+      </svg>
+    </figure>
     <p>w = 0.8 kN/m</p>
     <ul>
       <li>反力：左：0.8 × 2 = 1.600 kN、−0.8 × 2²/2 = −1.600 kN·m</li>
@@ -120,6 +185,18 @@
   </section>
   <section class="panel" id="fixed-center">
     <h3>両端固定・中央集中荷重</h3>
+    <figure class="beam-example">
+      <svg viewBox="0 0 360 146" width="360" height="146" role="img" aria-label="両端固定・中央集中荷重の支点と荷重の模式図" font-family="system-ui, sans-serif" font-size="14">
+        <rect width="360" height="146" rx="9" fill="#f1f6fb"/>
+        <path d="M36 64H324" stroke="#203a52" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36.0 44V88 M36.0 45l-9 7 M36.0 53l-9 7 M36.0 61l-9 7 M36.0 69l-9 7 M36.0 77l-9 7" stroke="#203a52"/>
+        <path d="M324.0 44V88 M324.0 45l9 7 M324.0 53l9 7 M324.0 61l9 7 M324.0 69l9 7 M324.0 77l9 7" stroke="#203a52"/>
+        <path d="M180 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <text x="180" y="22" text-anchor="middle" fill="#203a52">P</text>
+        <path d="M36 94v10m0-5h288m0-5v10" fill="none" stroke="#52667b"/>
+        <text x="180" y="122" text-anchor="middle" fill="#203a52">L</text>
+      </svg>
+    </figure>
     <p>P = 1 kN</p>
     <ul>
       <li>反力：左右：1/2 = 0.500 kN、反力モーメント：左 −0.250・右 +0.250 kN·m</li>
@@ -130,6 +207,25 @@
   </section>
   <section class="panel" id="fixed-spread">
     <h3>両端固定・全長等分布荷重</h3>
+    <figure class="beam-example">
+      <svg viewBox="0 0 360 146" width="360" height="146" role="img" aria-label="両端固定・全長等分布荷重の支点と荷重の模式図" font-family="system-ui, sans-serif" font-size="14">
+        <rect width="360" height="146" rx="9" fill="#f1f6fb"/>
+        <path d="M36 64H324" stroke="#203a52" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36.0 44V88 M36.0 45l-9 7 M36.0 53l-9 7 M36.0 61l-9 7 M36.0 69l-9 7 M36.0 77l-9 7" stroke="#203a52"/>
+        <path d="M324.0 44V88 M324.0 45l9 7 M324.0 53l9 7 M324.0 61l9 7 M324.0 69l9 7 M324.0 77l9 7" stroke="#203a52"/>
+        <path d="M36 31H324" stroke="#a32749" stroke-width="2"/>
+        <path d="M36 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M84 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M132 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M180 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M228 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M276 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <path d="M324 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <text x="180" y="22" text-anchor="middle" fill="#203a52">w</text>
+        <path d="M36 94v10m0-5h288m0-5v10" fill="none" stroke="#52667b"/>
+        <text x="180" y="122" text-anchor="middle" fill="#203a52">L</text>
+      </svg>
+    </figure>
     <p>w = 1 kN/m</p>
     <ul>
       <li>反力：左右：1 × 2/2 = 1.000 kN、反力モーメント：左 −0.333・右 +0.333 kN·m</li>
@@ -140,6 +236,20 @@
   </section>
   <section class="panel" id="cantilever-inner">
     <h3>片持ち・中間集中荷重</h3>
+    <figure class="beam-example">
+      <svg viewBox="0 0 360 146" width="360" height="146" role="img" aria-label="片持ち・中間集中荷重の支点と荷重の模式図" font-family="system-ui, sans-serif" font-size="14">
+        <rect width="360" height="146" rx="9" fill="#f1f6fb"/>
+        <path d="M36 64H324" stroke="#203a52" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36.0 44V88 M36.0 45l-9 7 M36.0 53l-9 7 M36.0 61l-9 7 M36.0 69l-9 7 M36.0 77l-9 7" stroke="#203a52"/>
+        <path d="M180 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <text x="180" y="22" text-anchor="middle" fill="#203a52">P</text>
+        <path d="M36 94v10m0-5h288m0-5v10" fill="none" stroke="#52667b"/>
+        <path d="M180 94v10" stroke="#52667b"/>
+        <text x="108.0" y="119" text-anchor="middle" fill="#203a52">a</text>
+        <text x="252.0" y="119" text-anchor="middle" fill="#203a52">L − a</text>
+        <text x="180" y="139" text-anchor="middle" fill="#203a52">全長 L</text>
+      </svg>
+    </figure>
     <p>P = 1 kN、a = 1 m</p>
     <ul>
       <li>反力：左：1.000 kN、−1 × 1 = −1.000 kN·m</li>
@@ -150,6 +260,23 @@
   </section>
   <section class="panel" id="simple-inner">
     <h3>単純支持・任意位置の集中荷重</h3>
+    <figure class="beam-example">
+      <svg viewBox="0 0 360 146" width="360" height="146" role="img" aria-label="単純支持・任意位置の集中荷重の支点と荷重の模式図" font-family="system-ui, sans-serif" font-size="14">
+        <rect width="360" height="146" rx="9" fill="#f1f6fb"/>
+        <path d="M36 64H324" stroke="#203a52" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36.0 67l-11 16h22Z M23.0 86h26" fill="none" stroke="#1a5b88" stroke-width="2"/>
+        <path d="M324 67l-11 16h22Z M311 92h26" fill="none" stroke="#1a5b88" stroke-width="2"/>
+        <circle cx="319" cy="87.5" r="2.5" fill="none" stroke="#1a5b88" stroke-width="1.5"/>
+        <circle cx="329" cy="87.5" r="2.5" fill="none" stroke="#1a5b88" stroke-width="1.5"/>
+        <path d="M108 31v27m-5 -6 5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2"/>
+        <text x="108" y="22" text-anchor="middle" fill="#203a52">P</text>
+        <path d="M36 94v10m0-5h288m0-5v10" fill="none" stroke="#52667b"/>
+        <path d="M108 94v10" stroke="#52667b"/>
+        <text x="72.0" y="119" text-anchor="middle" fill="#203a52">a</text>
+        <text x="216.0" y="119" text-anchor="middle" fill="#203a52">b</text>
+        <text x="180" y="139" text-anchor="middle" fill="#203a52">全長 L</text>
+      </svg>
+    </figure>
     <p>P = 1 kN、a = 0.5 m、b = 1.5 m</p>
     <ul>
       <li>反力：左：1 × 1.5/2 = 0.750 kN、右：1 × 0.5/2 = 0.250 kN</li>
@@ -160,6 +287,23 @@
   </section>
   <section class="panel" id="simple-moment">
     <h3>単純支持・集中モーメント</h3>
+    <figure class="beam-example">
+      <svg viewBox="0 0 360 146" width="360" height="146" role="img" aria-label="単純支持・集中モーメントの支点と荷重の模式図" font-family="system-ui, sans-serif" font-size="14">
+        <rect width="360" height="146" rx="9" fill="#f1f6fb"/>
+        <path d="M36 64H324" stroke="#203a52" stroke-width="5" stroke-linecap="round"/>
+        <path d="M36.0 67l-11 16h22Z M23.0 86h26" fill="none" stroke="#1a5b88" stroke-width="2"/>
+        <path d="M324 67l-11 16h22Z M311 92h26" fill="none" stroke="#1a5b88" stroke-width="2"/>
+        <circle cx="319" cy="87.5" r="2.5" fill="none" stroke="#1a5b88" stroke-width="1.5"/>
+        <circle cx="329" cy="87.5" r="2.5" fill="none" stroke="#1a5b88" stroke-width="1.5"/>
+        <path d="M168 40a13 13 0 1 1 24 0m-8 -3 8 3 2 -9" fill="none" stroke="#a32749" stroke-width="2"/>
+        <text x="180" y="16" text-anchor="middle" fill="#203a52">C</text>
+        <path d="M36 94v10m0-5h288m0-5v10" fill="none" stroke="#52667b"/>
+        <path d="M180 94v10" stroke="#52667b"/>
+        <text x="108.0" y="119" text-anchor="middle" fill="#203a52">a</text>
+        <text x="252.0" y="119" text-anchor="middle" fill="#203a52">b</text>
+        <text x="180" y="139" text-anchor="middle" fill="#203a52">全長 L</text>
+      </svg>
+    </figure>
     <p>C = 1 kN·m（時計回り）、a = b = 1 m</p>
     <ul>
       <li>反力：左：−1/2 = −0.500 kN、右：+1/2 = +0.500 kN</li>
