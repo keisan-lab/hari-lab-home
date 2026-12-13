@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>両端固定梁のたわみ・反力の計算例（中央集中荷重）｜はりの実験室</title>
+<meta name="description" content="支間2.4 mの両端固定梁に中央集中荷重1.8 kNを加え、両端の反力と中央の最大たわみを求めます。">
+<link rel="canonical" href="https://keisan-lab.github.io/hari-lab-home/examples/fixed-center-load.html">
+<meta property="og:url" content="https://keisan-lab.github.io/hari-lab-home/examples/fixed-center-load.html">
+<meta property="og:title" content="両端固定梁のたわみ・反力の計算例（中央集中荷重）｜はりの実験室">
+<meta property="og:description" content="支間2.4 mの両端固定梁に中央集中荷重1.8 kNを加え、両端の反力と中央の最大たわみを求めます。">
+<meta property="og:image" content="https://keisan-lab.github.io/hari-lab-home/share-card.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../reference.css">
+<link rel="stylesheet" href="examples.css">
+<link rel="stylesheet" href="../site-nav.css">
+</head>
+<body>
+<header class="lab-header"><div class="lab-frame"><a class="lab-brand" href="../">計算ラボ</a><nav class="lab-links" aria-label="メインナビゲーション"><a href="../">トップ</a><a href="../calc.html">梁計算</a><a href="../section.html">断面性能</a><a href="../formulas.html">公式集</a><a href="../examples/" aria-current="location">計算例</a><a href="../guide.html">使い方</a><a href="../faq.html">FAQ</a></nav></div></header>
+<main class="wrap example">
+<h1>両端固定梁のたわみ・反力の計算例（中央集中荷重）</h1>
+<section class="panel"><h2>問題設定</h2>
+<p>支間2.4 m、両端固定の梁の中央に、下向きの集中荷重1.8 kNをかけます。アルミニウムを想定して E = 70 GPa、断面は60 × 100 mmの長方形とします。</p>
+</section>
+<section class="panel"><h2>自由体図と力のつり合い</h2>
+<figure><svg viewBox="0 0 360 170" width="360" height="170" role="img" aria-label="梁に作用する荷重と支点反力" font-family="system-ui, sans-serif" font-size="12"><rect width="360" height="170" rx="9" fill="#eef4fa"/><path d="M60 75H300" fill="none" stroke="#203a52" stroke-width="5" stroke-linejoin="round"/><path d="M180 38V69m-5 -6l5 6 5 -6" fill="none" stroke="#a32749" stroke-width="2" stroke-linejoin="round"/><text x="180" y="25" fill="#a32749" text-anchor="middle">P = 1.8 kN</text><path d="M60 108V81m-5 6l5 -6 5 6" fill="none" stroke="#235d8d" stroke-width="2" stroke-linejoin="round"/><text x="60" y="125" fill="#235d8d" text-anchor="middle">RA = 0.900 kN</text><path d="M300 108V81m-5 6l5 -6 5 6" fill="none" stroke="#235d8d" stroke-width="2" stroke-linejoin="round"/><text x="300" y="125" fill="#235d8d" text-anchor="middle">RB = 0.900 kN</text><text x="60" y="54" fill="#235d8d" text-anchor="middle" font-size="24">↺</text><text x="60" y="143" fill="#235d8d" text-anchor="middle">−0.540 kN·m</text><text x="300" y="54" fill="#235d8d" text-anchor="middle" font-size="24">↻</text><text x="300" y="143" fill="#235d8d" text-anchor="middle">+0.540 kN·m</text><path d="M60 149v9m0-4H300m0-5v9" fill="none" stroke="#52667b" stroke-width="2" stroke-linejoin="round"/><text x="180" y="166" fill="#203a52" text-anchor="middle">L = 2.4 m</text></svg></figure><p>対称性から Rₐ = Rᵦ。ΣFy = Rₐ + Rᵦ − 1.800 = 0 より両端とも 0.900 kNです。</p>
+<p>時計回りを正とすると ΣMₐ = −0.540 + 0.540 + 1.800 × 1.200 − 0.900 × 2.400 = 0 kN·m。端部モーメントの大きさは固定条件から求めます。</p>
+</section>
+<section class="panel"><h2>公式と数値代入</h2>
+<ol>
+<li>P = 1,800 N、L = 2,400 mm、E = 70,000 N/mm²。I = 60 × 100³/12 = 5,000,000 mm⁴。</li>
+<li>左半分の内部曲げは M(x) = Mₐ + Rₐx。固定端と対称面で回転がともに0なので、M/EI の積分は Mₐ(L/2) + Rₐ(L/2)²/2 = 0。よって Mₐ = −PL/8 = −1.8 × 2.4/8 = −0.540 kN·m。右端の外部反力モーメントは逆向きの +0.540 kN·m。</li>
+<li>中央の内部曲げは −0.540 + 0.900 × 1.200 = +0.540 kN·m。</li>
+<li>中央のたわみ δ = PL³/(192EI) = 1,800 × 2,400³/(192 × 70,000 × 5,000,000) = (2.48832 × 10¹³) / (6.72 × 10¹³) mm ≈ 0.370286 mm。</li>
+</ol>
+</section>
+<section class="panel"><h2>結果</h2>
+<p>鉛直反力は各 <strong>0.900 kN</strong>。反力モーメントは左 <strong>−0.540 kN·m</strong>、右 <strong>+0.540 kN·m</strong>。中央の最大たわみは下向きに <strong>0.370 mm</strong>です。</p><p><a class="example-button" href="../calc.html#model=%7B%22format%22%3A%22beam-play-lab%22%2C%22version%22%3A1%2C%22scale%22%3A0%2C%22baseline%22%3Anull%2C%22model%22%3A%7B%22length%22%3A2.4%2C%22e%22%3A70%2C%22section%22%3A%22rectangle%22%2C%22width%22%3A60%2C%22height%22%3A100%2C%22nodes%22%3A%5B%5D%2C%22supports%22%3A%5B%7B%22x%22%3A0%2C%22type%22%3A%22fixed%22%7D%2C%7B%22x%22%3A100%2C%22type%22%3A%22fixed%22%7D%5D%2C%22loads%22%3A%5B%7B%22x%22%3A50%2C%22type%22%3A%22point%22%2C%22force%22%3A1.8%7D%5D%7D%7D">この条件でツールを開く</a></p>
+</section>
+<section class="panel"><h2>よくあるつまずき</h2>
+<p>固定端はたわみも回転も0です。右端の外部反力モーメント（時計回り正）と、右端直内側の内部曲げモーメント（下側引張正）は符号が異なります。</p>
+</section>
+<section class="panel"><h2>関連記事</h2>
+<ul><li><a href="simple-point-load.html">単純梁・中央集中荷重</a></li><li><a href="cantilever-uniform-load.html">片持ち梁のたわみ公式と計算例（等分布荷重）</a></li></ul>
+</section>
+<p class="notice">本記事は学習用です。実際の構造設計や安全判断には使用しないでください。</p>
+</main>
+<footer class="lab-footer"><div class="lab-frame"><nav class="lab-links" aria-label="フッターナビゲーション"><a href="../">トップ</a><a href="../calc.html">梁計算</a><a href="../section.html">断面性能</a><a href="../formulas.html">公式集</a><a href="../examples/" aria-current="location">計算例</a><a href="../guide.html">使い方</a><a href="../faq.html">FAQ</a></nav><p>運営者 <a href="https://github.com/keisan-lab">計算ラボ（keisan-lab）</a> <span aria-hidden="true">·</span> <a href="https://github.com/keisan-lab/hari-lab-home/issues">お問い合わせ・不具合報告（GitHub Issues）</a> <span aria-hidden="true">·</span> <a href="../privacy.html">プライバシーポリシー</a></p></div></footer>
+</body>
+</html>
