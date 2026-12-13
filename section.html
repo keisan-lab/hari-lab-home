@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>断面性能計算｜はりの実験室</title>
+<meta name="description" content="6種類の断面の面積、図心、断面二次モーメント、断面係数、断面二次半径を求めます。">
+<link rel="canonical" href="https://keisan-lab.github.io/hari-lab-home/section.html">
+<meta property="og:url" content="https://keisan-lab.github.io/hari-lab-home/section.html">
+<meta property="og:title" content="断面性能計算｜はりの実験室">
+<meta property="og:image" content="https://keisan-lab.github.io/hari-lab-home/share-card.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="reference.css">
+<style>
+.section-layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.section-fields{display:grid;gap:.65rem;margin-block:1rem}.section-fields label{display:grid;grid-template-columns:1fr minmax(5rem,8rem) auto;gap:.5rem;align-items:center}.section-fields input,select{min-width:0;min-height:44px;font:inherit}.section-layout figure{margin:0;min-width:0}.section-layout svg{display:block;width:100%;max-width:390px;margin:auto;height:auto}.section-results{overflow-wrap:anywhere}.section-results table{min-width:0;table-layout:fixed}.section-results th{width:27%}.section-results small{display:block}.section-link{display:inline-block;padding:.65rem 1rem;border:1px solid currentColor;border-radius:.4rem}.section-link[hidden]{display:none}@media(max-width:660px){.section-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap"><p class="brand">はりの実験室</p><nav aria-label="サイト内"><a href="./">トップ</a> <a href="formulas.html">公式集</a> <a href="calc.html">計算ページ</a></nav></header>
+<main class="wrap">
+<h1>断面性能計算</h1>
+<p class="notice">学習用です。実際の構造設計や安全判断には使用しないでください。</p>
+<section class="panel section-layout" aria-label="断面条件">
+<div><label for="shape">断面形状</label> <select id="shape">
+<option value="rectangle">長方形</option><option value="tube">中空矩形（角パイプ）</option><option value="round">円形</option><option value="pipe">中空円形（パイプ）</option><option value="hBeam">H形鋼</option><option value="channel">C形鋼</option>
+</select><p id="preset-wrap" hidden><label for="preset">JIS G 3192 寸法例</label> <select id="preset"></select></p>
+<div class="section-fields" id="fields"></div><p id="error" role="status"></p>
+<a class="section-link" id="transfer" href="calc.html">この断面で梁のたわみ計算へ</a></div>
+<figure><svg id="drawing" viewBox="0 0 340 256" role="img" aria-label="断面図と図心軸"></svg><figcaption>破線は図心を通る軸です。座標の原点は外接矩形の左下です。</figcaption></figure>
+</section>
+<section class="panel section-results"><h2>計算結果と代入式</h2>
+<p>x軸は水平、y軸は鉛直です。強軸は I が大きい軸です。断面係数は左右・上下のうち図心から遠い縁までの距離 c を使います。円形でない中空断面と形鋼の角Rは省略します。梁の計算では水平軸まわりの曲げを扱います。</p>
+<table><thead><tr><th scope="col">項目</th><th scope="col">結果と計算式</th></tr></thead><tbody id="results"></tbody></table>
+</section></main>
+<footer class="wrap"><a href="./">トップへ戻る</a> · <a href="formulas.html">公式集</a></footer>
+<script src="section.js" defer></script>
+</body></html>
