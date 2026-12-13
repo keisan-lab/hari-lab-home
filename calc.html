@@ -195,10 +195,11 @@ svg [stroke="white"]{stroke:#0e1b2a}
   }
 }
 </script>
+<link rel="stylesheet" href="site-nav.css">
 </head><body>
-<header class="wrap"><span class="mark" aria-hidden="true">▰</span><strong>はりの実験室</strong><span class="tag">学習用</span> <a href="examples/">計算例</a></header>
+<header class="lab-header"><div class="lab-frame"><a class="lab-brand" href="./">計算ラボ</a><nav class="lab-links" aria-label="メインナビゲーション"><a href="./">トップ</a><a href="calc.html" aria-current="page">梁計算</a><a href="section.html">断面性能</a><a href="formulas.html">公式集</a><a href="examples/">計算例</a><a href="guide.html">使い方</a><a href="faq.html">FAQ</a></nav></div></header>
 <main class="wrap">
- <div class="intro"><p class="over">BEAM LAB</p><h1>梁（はり）のたわみ計算</h1><p>橋や棚を支える梁を題材に、荷重や支点の位置を変えてみましょう。曲がり方・支点反力・曲げモーメント・せん断力を確認できる、無料の学習用シミュレーターです。</p></div>
+ <div class="intro"><p class="over">はりの実験室</p><h1>梁（はり）のたわみ計算</h1><p>橋や棚を支える梁を題材に、荷重や支点の位置を変えてみましょう。曲がり方・支点反力・曲げモーメント・せん断力を確認できる、無料の学習用シミュレーターです。</p></div>
  <nav class="pills" aria-label="実験の例"><button data-preset="bridge" class="selected">橋みたいに</button><button data-preset="shelf">棚みたいに</button><button data-preset="snow">雪をのせる</button></nav>
  <div class="project-tools" aria-label="モデルファイル">
    <button class="soft" id="jsonSave" type="button">JSONを保存</button>
@@ -255,13 +256,14 @@ svg [stroke="white"]{stroke:#0e1b2a}
   <div class="help-panel">
  <details class="foot"><summary>結果の見方：身近な例で確かめる</summary><p><strong>荷重</strong>は梁にかける力です。<strong>支点</strong>は梁を支える場所で、梁を上向き・下向きに押す力を<strong>支点反力</strong>と呼びます。この画面の反力は、支点から梁に作用する向きです。</p><p>「橋みたいに」で荷重を左へ動かすと、左の支点にかかる負担が大きくなります。左右の条件を戻して、梁の高さだけを増やすと、荷重は同じでもたわみは小さくなります。数字を比べるときは、条件を一つずつ変えてください。</p></details>
  <details class="foot"><summary>この計算で分かること・分からないこと</summary><p>まっすぐで全長にわたり同じ断面の梁を、微小変形・線形弾性として計算します。節点は一本の連続した梁に置く計算上の目印です。継ぎ目やヒンジではありません。自重は自動で含みません。ねじれ・座屈・壊れるかどうかは計算しません。実際の設計や安全判断には使わないでください。</p><a href="https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/13534abb67b86d2fb8ee11a1f4f2b8c4_MIT3_11F99_bdisp.pdf">参考：MIT OpenCourseWare（梁のたわみ）</a></details>
-<footer class="site-footer">
+<div class="site-footer">
  <details class="foot"><summary>利用上の注意とモデル情報の取り扱い</summary><p>本サイトは個人運営の学習用ツールです。実設計や安全判定には使用しないでください。</p><p>入力したモデルの計算はブラウザ内で行い、本ツールはモデルをサーバーやブラウザの保存領域に保存しません。JSONは端末に保存されます。共有リンクは作成したときだけ条件がURLの「#」以降に含まれ、通常のページ取得ではサーバーに送信されません。ただし、リンクを知っている人は条件を復元でき、共有先やブラウザ履歴などに残ることがあります。機密情報は入力・共有しないでください。</p></details>
  <details class="foot"><summary>代表的な公式で手計算する</summary><p>単純支持・中央集中荷重：最大たわみ PL³/(48EI)、最大曲げモーメント PL/4（どちらも中央）。</p><p>片持ち梁・自由端の集中荷重：最大たわみ PL³/(3EI)（自由端）、固定端の曲げモーメントの大きさ PL。</p><p>P：力（N）、L：梁の長さ（mm）、E：ヤング率（N/mm²）、I：断面二次モーメント（mm⁴）。同じ力でも、Lが長いほど曲がりやすく、EIが大きいほど曲がりにくくなります。</p></details>
-</footer>
+</div>
   </div>
  </div>
 </main>
+<footer class="lab-footer"><div class="lab-frame"><nav class="lab-links" aria-label="フッターナビゲーション"><a href="./">トップ</a><a href="calc.html" aria-current="page">梁計算</a><a href="section.html">断面性能</a><a href="formulas.html">公式集</a><a href="examples/">計算例</a><a href="guide.html">使い方</a><a href="faq.html">FAQ</a></nav><p>運営者 <a href="https://github.com/keisan-lab">計算ラボ（keisan-lab）</a> <span aria-hidden="true">·</span> <a href="https://github.com/keisan-lab/hari-lab-home/issues">お問い合わせ・不具合報告（GitHub Issues）</a> <span aria-hidden="true">·</span> <a href="privacy.html">プライバシーポリシー</a></p></div></footer>
 <dialog id="shareDialog" aria-labelledby="shareTitle">
  <strong id="shareTitle">条件の共有リンク</strong><p>リンクにモデルの条件（A/Bと目盛りを含む）が入ります。暗号化されません。機密情報は共有しないでください。</p>
  <label for="shareUrl">コピーするURL</label><input id="shareUrl" type="text" readonly>
