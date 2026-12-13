@@ -2,7 +2,8 @@
 .lab-header{border-bottom:1px solid var(--border,#53667a)}
 .lab-footer{border-top:1px solid var(--border,#53667a);margin-top:2rem}
 .lab-frame{width:min(calc(100% - 2rem),70rem);margin-inline:auto;padding-block:.8rem}
-.lab-brand{color:inherit;font-weight:800;font-size:1.12rem;text-decoration:none;display:inline-block;margin-bottom:.3rem}
+.lab-brand{color:inherit;font-weight:800;font-size:1.12rem;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;margin-bottom:.3rem}
+.lab-brand::before{content:"";inline-size:1.25em;block-size:1.25em;flex:none;background:url("favicon.svg") center / contain no-repeat}
 .lab-links{display:flex;flex-wrap:wrap;gap:.1rem .95rem}
 .lab-links a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
 .lab-links a[aria-current]{font-weight:800;text-decoration-thickness:2px}
