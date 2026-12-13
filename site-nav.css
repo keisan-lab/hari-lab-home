@@ -5,7 +5,7 @@
 .lab-brand{color:inherit;font-weight:800;font-size:1.12rem;text-decoration:none;display:inline-block;margin-bottom:.3rem}
 .lab-links{display:flex;flex-wrap:wrap;gap:.1rem .95rem}
 .lab-links a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
-.lab-links a[aria-current=page]{font-weight:800;text-decoration-thickness:2px}
+.lab-links a[aria-current]{font-weight:800;text-decoration-thickness:2px}
 .lab-footer p{margin:.4rem 0 0;font-size:.9rem;overflow-wrap:anywhere}
 .lab-header a:focus-visible,.lab-footer a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media print{.lab-header,.lab-footer{display:none!important}}
