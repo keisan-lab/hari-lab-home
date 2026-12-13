@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-YBcuqYgp/SGXFiqN461TNa0f+J8nDOh8rIOeJhwV9wY=' 'sha256-SqFzPa2pd8WDpnigcPWeUQ/CooIn1NdcdxHokoeZ2L8=' 'sha256-nwhBWINSdqGE40zqu+B/9B6YmbIWt3zK8Lgw2NqHUqc=' 'sha256-A7X8dxNDf+FgdFipg9JgdGZbfaFMr+oXIEl4mIrM1bE=' 'sha256-U9dIJy9eEx/3SpmMTYhDyaJNUVGb6UlOeseyQrlDNXY='; style-src 'self' 'sha256-b0AoxQVZ/Ua3VsZPO5EYWL1O17oXkt8XWXeBIeckfSc='; connect-src 'none'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'"><meta name="referrer" content="no-referrer"><title>はりの実験室｜梁のたわみ・反力を計算する無料ツール</title><meta name="description" content="梁の長さ・断面・材質・支点・荷重を変え、たわみ・支点反力・曲げモーメント・せん断力を図で確認できる無料の学習用ツールです。スマホ対応、計算書・JSON出力付き。"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="canonical" href="https://takahideasato-web.github.io/hari-lab-home/calc.html"><meta property="og:url" content="https://takahideasato-web.github.io/hari-lab-home/calc.html"><style>:root{background:#eef4f9;color:#182d44;font:16px/1.5 system-ui,sans-serif;--ink:#182d44;--muted:#475d73;--blue:#1545a2;--cyan:#006d79;--pink:#be3666;--border:#c3d1df}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{color:var(--ink);cursor:pointer;touch-action:manipulation}button:disabled{opacity:.48;cursor:not-allowed}:focus-visible{outline:3px solid #b94908;outline-offset:2px}.wrap{width:min(calc(100% - 28px),1120px);margin-inline:auto}header{display:flex;align-items:center;gap:9px;padding:13px 0}.mark{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:#134a99;color:white}.tag{margin-left:auto;border:1px solid var(--border);padding:3px 9px;border-radius:30px;color:var(--muted);font-size:.82rem}main{padding-bottom:26px}.intro{padding:10px 0 15px}.over{letter-spacing:.14em;color:var(--cyan);font-weight:820;font-size:.79rem;margin:0 0 5px}h1{font-size:clamp(1.8rem,5vw,3.15rem);line-height:1.08;margin:0;letter-spacing:-.035em}h2{font-size:1.2rem;margin:0}p{margin:.5rem 0}.intro p:last-child{color:var(--muted)}.mobile{display:none}.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.pills button,.soft,.add,.remove{border:1px solid var(--border);background:#f8fbff;border-radius:10px;padding:8px 11px;min-height:44px;font-weight:750}.pills button.selected{background:#1545a2;color:white;border-color:#1545a2}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);align-items:start;gap:12px}.card{min-width:0;background:#fff;border:1px solid var(--border);border-radius:18px;padding:14px}.visual-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pill{background:#e5f4f0;color:#08574e;border-radius:20px;font-size:.83rem;padding:3px 9px}svg{display:block;width:100%;height:auto}#scene{margin:9px 0;background:#eff6fc;border-radius:12px;border:1px solid #dae5ef}.legend{display:flex;gap:11px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}.legend i{display:inline-block;width:13px;height:4px;border-radius:3px;vertical-align:middle}.original{background:#27495f}.deformed{background:#006d79}.load{background:#be3666}.small{color:var(--muted);font-size:.82rem}.readout{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.readout div{background:#eaf3ff;border-radius:10px;padding:8px;font-size:.85rem}.readout strong,.readout span{display:block}.readout strong{font-size:1.38rem;font-variant-numeric:tabular-nums}.notice{background:#fff2d5;border-radius:8px;padding:7px;font-size:.86rem}.tabs{margin:12px 0 6px}.tabs button{flex:1;white-space:nowrap;padding-inline:6px}.slider{padding:8px 0 2px}.slider-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.slider label{font-weight:740}.slider output{font-variant-numeric:tabular-nums;background:#e9f2ff;border-radius:6px;padding:1px 7px;white-space:nowrap}.slider input{display:block;width:100%;height:38px;margin:0;accent-color:#1545a2;cursor:ew-resize}.entry{background:#f7fafd;border:1px solid #dce5ef;border-radius:10px;padding:8px;margin-bottom:7px}.entry-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.remove{color:#912a47;background:white;padding-inline:9px;font-size:.85rem}.soft{padding:5px 8px;font-size:.85rem}.add{width:100%;border-style:dashed}.select{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}.select button{flex:1;min-height:44px;border:1px solid #adbed1;background:#fff;border-radius:7px;padding:5px;font-weight:660}.select button[aria-pressed=true]{background:#dcecff;border-color:#1554a1;color:#143678}summary{cursor:pointer;min-height:42px;padding:10px 0;font-weight:730}details[open] summary{margin-bottom:6px}.foot{margin-top:12px;padding:0 12px;border:1px solid var(--border);border-radius:9px;color:var(--muted)}.foot a{color:var(--blue)}.lines{margin-top:5px}[hidden]{display:none!important}@media(max-width:770px){.layout{grid-template-columns:1fr}.wrap{width:calc(100% - 20px)}.card{padding:10px}.intro{padding-top:2px}h1{font-size:clamp(1.7rem,7.6vw,2.5rem)}.intro p:last-child{font-size:.91rem}.tag{font-size:.76rem}header{padding:8px 0}.pills button{padding:6px 8px}.readout{margin:6px 0}.showcase details:not([open]) summary{padding:5px 0;min-height:33px}.legend{font-size:.78rem}.showcase .small{margin:.2em 0}}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-YBcuqYgp/SGXFiqN461TNa0f+J8nDOh8rIOeJhwV9wY=' 'sha256-SqFzPa2pd8WDpnigcPWeUQ/CooIn1NdcdxHokoeZ2L8=' 'sha256-K22TdaD9grBM2I4ddCFNLR00mlJkbbrnb7HgRIomYTY=' 'sha256-A7X8dxNDf+FgdFipg9JgdGZbfaFMr+oXIEl4mIrM1bE=' 'sha256-U9dIJy9eEx/3SpmMTYhDyaJNUVGb6UlOeseyQrlDNXY='; style-src 'self' 'sha256-b0AoxQVZ/Ua3VsZPO5EYWL1O17oXkt8XWXeBIeckfSc='; connect-src 'none'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'"><meta name="referrer" content="no-referrer"><title>はりの実験室｜梁のたわみ・反力を計算する無料ツール</title><meta name="description" content="梁の長さ・断面・材質・支点・荷重を変え、たわみ・支点反力・曲げモーメント・せん断力を図で確認できる無料の学習用ツールです。スマホ対応、計算書・JSON出力付き。"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="canonical" href="https://takahideasato-web.github.io/hari-lab-home/calc.html"><meta property="og:url" content="https://takahideasato-web.github.io/hari-lab-home/calc.html"><style>:root{background:#eef4f9;color:#182d44;font:16px/1.5 system-ui,sans-serif;--ink:#182d44;--muted:#475d73;--blue:#1545a2;--cyan:#006d79;--pink:#be3666;--border:#c3d1df}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{color:var(--ink);cursor:pointer;touch-action:manipulation}button:disabled{opacity:.48;cursor:not-allowed}:focus-visible{outline:3px solid #b94908;outline-offset:2px}.wrap{width:min(calc(100% - 28px),1120px);margin-inline:auto}header{display:flex;align-items:center;gap:9px;padding:13px 0}.mark{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:#134a99;color:white}.tag{margin-left:auto;border:1px solid var(--border);padding:3px 9px;border-radius:30px;color:var(--muted);font-size:.82rem}main{padding-bottom:26px}.intro{padding:10px 0 15px}.over{letter-spacing:.14em;color:var(--cyan);font-weight:820;font-size:.79rem;margin:0 0 5px}h1{font-size:clamp(1.8rem,5vw,3.15rem);line-height:1.08;margin:0;letter-spacing:-.035em}h2{font-size:1.2rem;margin:0}p{margin:.5rem 0}.intro p:last-child{color:var(--muted)}.mobile{display:none}.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.pills button,.soft,.add,.remove{border:1px solid var(--border);background:#f8fbff;border-radius:10px;padding:8px 11px;min-height:44px;font-weight:750}.pills button.selected{background:#1545a2;color:white;border-color:#1545a2}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);align-items:start;gap:12px}.card{min-width:0;background:#fff;border:1px solid var(--border);border-radius:18px;padding:14px}.visual-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.pill{background:#e5f4f0;color:#08574e;border-radius:20px;font-size:.83rem;padding:3px 9px}svg{display:block;width:100%;height:auto}#scene{margin:9px 0;background:#eff6fc;border-radius:12px;border:1px solid #dae5ef}.legend{display:flex;gap:11px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}.legend i{display:inline-block;width:13px;height:4px;border-radius:3px;vertical-align:middle}.original{background:#27495f}.deformed{background:#006d79}.load{background:#be3666}.small{color:var(--muted);font-size:.82rem}.readout{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.readout div{background:#eaf3ff;border-radius:10px;padding:8px;font-size:.85rem}.readout strong,.readout span{display:block}.readout strong{font-size:1.38rem;font-variant-numeric:tabular-nums}.notice{background:#fff2d5;border-radius:8px;padding:7px;font-size:.86rem}.tabs{margin:12px 0 6px}.tabs button{flex:1;white-space:nowrap;padding-inline:6px}.slider{padding:8px 0 2px}.slider-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.slider label{font-weight:740}.slider output{font-variant-numeric:tabular-nums;background:#e9f2ff;border-radius:6px;padding:1px 7px;white-space:nowrap}.slider input{display:block;width:100%;height:38px;margin:0;accent-color:#1545a2;cursor:ew-resize}.entry{background:#f7fafd;border:1px solid #dce5ef;border-radius:10px;padding:8px;margin-bottom:7px}.entry-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.remove{color:#912a47;background:white;padding-inline:9px;font-size:.85rem}.soft{padding:5px 8px;font-size:.85rem}.add{width:100%;border-style:dashed}.select{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}.select button{flex:1;min-height:44px;border:1px solid #adbed1;background:#fff;border-radius:7px;padding:5px;font-weight:660}.select button[aria-pressed=true]{background:#dcecff;border-color:#1554a1;color:#143678}summary{cursor:pointer;min-height:42px;padding:10px 0;font-weight:730}details[open] summary{margin-bottom:6px}.foot{margin-top:12px;padding:0 12px;border:1px solid var(--border);border-radius:9px;color:var(--muted)}.foot a{color:var(--blue)}.lines{margin-top:5px}[hidden]{display:none!important}@media(max-width:770px){.layout{grid-template-columns:1fr}.wrap{width:calc(100% - 20px)}.card{padding:10px}.intro{padding-top:2px}h1{font-size:clamp(1.7rem,7.6vw,2.5rem)}.intro p:last-child{font-size:.91rem}.tag{font-size:.76rem}header{padding:8px 0}.pills button{padding:6px 8px}.readout{margin:6px 0}.showcase details:not([open]) summary{padding:5px 0;min-height:33px}.legend{font-size:.78rem}.showcase .small{margin:.2em 0}}
 
 
 /* 夜間でも値と状態を読み分けやすいダーク配色 */
@@ -535,6 +535,14 @@ function freeBody(m,r,compact=false){
   const positions=[];
   const placed=[];
   const symbols=actions.map(anchor);
+  const points=actions.map((action,index)=>({action,index}))
+   .filter(({action})=>action.type==='point').sort((a,b)=>anchor(a.action)-anchor(b.action));
+  const gap=Math.min(14,400/Math.max(1,points.length-1));
+  points.forEach(({index},i)=>{
+   const previous=i?symbols[points[i-1].index]+gap:20;
+   const limit=420-(points.length-1-i)*gap;
+   symbols[index]=Math.min(limit,Math.max(previous,symbols[index]));
+  });
   const indices=actions.map((_,i)=>i).sort((a,b)=>symbols[b]-symbols[a]);
   function crossesLabel(leader,label){
    const low=Math.max(leader.start,label.y-14), high=Math.min(leader.end,label.y+14);
@@ -583,58 +591,31 @@ function freeBody(m,r,compact=false){
     const best=layouts[0];
     const row=1+Math.max(0,...best.labels.map(label=>(label.y-labelOffset)/spacing));
     const extra=candidates(index,row+1).find(option=>option.y===labelOffset+row*spacing&&fits(option,best.labels));
-    if(!extra)return null;
-    next.push({labels:[...best.labels,extra],cost:best.cost+extra.cost});
+    const outer=candidates(index,row+1).filter(option=>option.y===labelOffset+row*spacing);
+    // A dedicated outer row keeps the value legible even when leaders must cross.
+    const label=extra??outer.reduce((a,b)=>{
+     const collisions=option=>best.labels.filter(other=>crossesLabel(option,other)).length;
+     return collisions(b)<collisions(a)?b:a;
+    });
+    next.push({labels:[...best.labels,label],cost:best.cost+label.cost});
    }
    layouts=next.sort((a,b)=>a.cost-b.cost).slice(0,width);
   }
   for(const label of layouts[0].labels){positions[label.index]=label;placed.push(label);}
   return {positions,extra:Math.max(0,...placed.map(label=>label.y-labelOffset))};
  }
- function symbolsConflict(a,b){
-  if(a.type==='point'&&b.type==='point')return Math.abs(anchor(a)-anchor(b))<12;
-  if(a.type!=='moment'&&b.type!=='moment')return false;
-  const moment=a.type==='moment'?a:b, other=moment===a?b:a;
-  const at=anchor(moment);
-  return at>=x(other.x)-7&&at<=x(other.end??other.x)+7;
- }
- function groupActions(actions){
-  const fullLayout=placeLabels(actions);
-  if(fullLayout&&actions.every((action,i)=>actions.slice(0,i).every(other=>!symbolsConflict(action,other))))return [{actions,layout:fullLayout}];
-  const groups=[];
-  const ordered=[...actions].sort((a,b)=>anchor(a)-anchor(b));
-  for(const action of ordered){
-   const group=groups.find(group=>{
-    if(group.actions.some(other=>symbolsConflict(action,other)))return false;
-    const layout=placeLabels([...group.actions,action]);
-    if(!layout)return false;
-    group.layout=layout;
-    return true;
-   });
-   if(group)group.actions.push(action);
-   else groups.push({actions:[action],layout:placeLabels([action])});
-  }
-  return groups;
- }
- const loadGroups=groupActions(loads), reactionGroups=groupActions(reactions);
+ const loadLayout=placeLabels(loads), reactionLayout=placeLabels(reactions);
  const legend=el('ul');
- const empty={actions:[],layout:{positions:[],extra:0}};
- const diagramCount=Math.max(1,loadGroups.length,reactionGroups.length);
- if([...loads,...reactions].some(action=>action.type==='moment')){
-  panel.append(el('p','モーメントの符号　＋は時計回り、−は反時計回り。'));
- }
- if(diagramCount>1)panel.append(el('p','近接する外力を部分図に分けています。全体の外力とつり合いは図下の一覧と式を参照してください。'));
- for(let i=0;i<diagramCount;i++){
-  if(diagramCount>1)panel.append(el('h4','外力の部分図 '+(i+1)+' / '+diagramCount));
-  drawDiagram(loadGroups[i]??empty,reactionGroups[i]??empty);
- }
- function drawDiagram(loadGroup,reactionGroup){
- const {actions:loads,layout:loadLayout}=loadGroup;
- const {actions:reactions,layout:reactionLayout}=reactionGroup;
- const beamY=loads.length?78+loadLayout.extra:18;
+ const hasMoment=[...loads,...reactions].some(action=>action.type==='moment');
+ const beamY=(loads.length?78+loadLayout.extra:18)+(hasMoment?34:0);
  const height=beamY+(reactions.length?90+reactionLayout.extra:29);
  const drawing=svg(panel,'svg',{viewBox:'0 0 440 '+height,role:'img','aria-label':'自由体図。赤は荷重、青は反力。モーメントは符号付き数値から作用位置へ線を引いて表示。'});
  svg(drawing,'rect',{width:440,height,rx:8,fill:'#f5f8fc'});
+ if(hasMoment){
+  const key=svg(drawing,'g',{'aria-label':'モーメントの凡例。＋は時計回り、−は反時計回り'});
+  svg(key,'rect',{x:337,y:8,width:94,height:27,rx:6,fill:'#e7eef7'});
+  svg(key,'text',{x:384,y:27,fill:'#243953','font-size':17,'text-anchor':'middle'},'+ ↻　− ↺');
+ }
  line(drawing,x(0),beamY,x(100),beamY,'#243953',4);
  const endLabel=(position,label)=>svg(drawing,'text',{x:x(position),y:height-8,
   fill:'#243953','font-size':13,'text-anchor':'middle'},label);
@@ -650,7 +631,7 @@ function freeBody(m,r,compact=false){
   const side=isReaction?1:-1;
   const {center,at,y,start:outerEdge,end:labelEdge}=(isReaction?reactionLayout:loadLayout).positions[i];
   const row=beamY+side*arrowOffset;
-  const u=l.type==='moment'?at:x(l.x), sign=Math.sign(l.force);
+  const u=l.type==='spread'?x(l.x):at, sign=Math.sign(l.force);
   const quantityUnit=unit(l);
   const position=n(distance(l.x),4)+(l.type==='spread'?'～'+n(distance(l.end),4):'')+' m';
   const item=el('li');
@@ -659,6 +640,9 @@ function freeBody(m,r,compact=false){
   legend.append(item);
   const labelY=row+side*y;
   line(drawing,center,row+side*labelEdge,at,row+side*outerEdge,color,1.25);
+  if(l.type==='point'&&Math.abs(u-x(l.x))>.1){
+   line(drawing,u,row-side*(sign?arrowLength/2:3),x(l.x),beamY,color,1,'2 3');
+  }
   if(l.type!=='moment'&&!sign)svg(drawing,'circle',{cx:u,cy:row,r:3,fill:color});
   else if(l.type!=='moment'){
    const span=l.type==='spread';
@@ -681,8 +665,7 @@ function freeBody(m,r,compact=false){
  }
  loads.forEach((l,i)=>renderAction(l,i,false));
  reactions.forEach((l,i)=>renderAction(l,i,true));
- }
- if(!compact)panel.append(el('p','赤：荷重（F・M）、青：反力（R・MR）。図中で単位を省いた値は kN です。引出線は数値を矢印またはモーメントの作用位置に結びます。'),
+ if(!compact)panel.append(el('p','赤：荷重（F・M）、青：反力（R・MR）。図中で単位を省いた値は kN です。引出線は数値を矢印またはモーメントの作用位置に結びます。点線は矢印をずらしたときの元の作用位置を示します。'),
   el('p','矢印は等長です。大きさは図中の数値で確認できます。'));
  panel.append(legend);
  if(m.supports.length){
