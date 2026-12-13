@@ -164,4 +164,26 @@ $('preset').addEventListener('change',()=>{
  renderFields();
 });
 $('fields').addEventListener('input',()=>{$('preset').value='';update();});
-renderFields();
+function loadSharedSection(){
+ const prefix='#model=';
+ if(!location.hash.startsWith(prefix))return false;
+ try{
+  const payload=JSON.parse(decodeURIComponent(location.hash.slice(prefix.length)));
+  const model=payload?.model, kind=model?.section??'rectangle';
+  if(payload?.format!=='beam-play-lab'||payload.version!==1||!Object.hasOwn(specs,kind))return false;
+  const dimensions={};
+  for(const key of specs[kind]){
+   const [,min,max]=inputs[key], value=model?.[key];
+   if(typeof value!=='number'||!Number.isFinite(value)||value<min||value>max)return false;
+   dimensions[key]=value;
+  }
+  Object.assign(values[kind],dimensions);
+  $('shape').value=kind;
+  $('shape').dispatchEvent(new Event('change'));
+  return true;
+ }catch{
+  return false;
+ }
+}
+if(!loadSharedSection())renderFields();
+window.addEventListener('hashchange',loadSharedSection);
