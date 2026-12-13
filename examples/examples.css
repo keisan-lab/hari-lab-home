@@ -1,0 +1,8 @@
+.example{max-width:52rem;overflow-wrap:anywhere}
+.example h2{margin-block:0 .6rem}
+.example figure{margin:0 0 .8rem}
+.example svg{display:block;width:100%;max-width:420px;height:auto}
+.example figcaption{margin-top:.4rem}
+.example ol{padding-inline-start:1.6rem}
+.example-button{display:inline-block;padding:.55rem .85rem;border:1px solid currentColor;border-radius:.4rem;font-weight:700}
+.example .notice{margin-bottom:2rem}
