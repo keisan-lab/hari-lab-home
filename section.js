@@ -23,8 +23,8 @@ function calculate(kind,p){
  if(kind==='round'||kind==='pipe'){
   const d=kind==='pipe'?D-2*t:0;
   return {b:D,h:D,cx:D/2,cy:D/2,A:Math.PI*(D**2-d**2)/4,Ix:Math.PI*(D**4-d**4)/64,Iy:Math.PI*(D**4-d**4)/64,
-   area:kind==='pipe'?['π(D² − d²)/4',`π × (${D}² − ${d}²)/4`]:['πD²/4',`π × ${D}²/4`],
-   fx:kind==='pipe'?['π(D⁴ − d⁴)/64',`π × (${D}⁴ − ${d}⁴)/64`]:['πD⁴/64',`π × ${D}⁴/64`],
+   area:kind==='pipe'?['π(D² − d²)/4（d = D − 2t）',`π × (${D}² − ${raw(d)}²)/4`]:['πD²/4',`π × ${D}²/4`],
+   fx:kind==='pipe'?['π(D⁴ − d⁴)/64',`π × (${D}⁴ − ${raw(d)}⁴)/64`]:['πD⁴/64',`π × ${D}⁴/64`],
    fy:null,gx:['D/2',`${D}/2`],gy:['D/2',`${D}/2`],inner:d};
  }
  const rect=(w,d,x,y,sign=1)=>({w,d,x,y,sign});
@@ -46,7 +46,7 @@ function calculate(kind,p){
   area:[closed?'bh':'Σ Aⱼ（空洞は負）',signs(q=>`${raw(q.w)}×${raw(q.d)}`)],
   fx:[closed?'bh³/12':'Σ [Iₓⱼ + Aⱼ(yⱼ − ȳ)²]',signs(q=>term(q,'x',cy))],
   fy:[closed?'hb³/12':'Σ [Iᵧⱼ + Aⱼ(xⱼ − x̄)²]',signs(q=>term(q,'y',cx))],
-  gx:kind==='channel'?['Σ(Aⱼxⱼ)/A',`(${signs(q=>q.w+'×'+q.d+'×'+q.x)})/${raw(A)}`]:['b/2',`${b}/2`],
+  gx:kind==='channel'?['Σ(Aⱼxⱼ)/A',`(${signs(q=>raw(q.w)+'×'+raw(q.d)+'×'+raw(q.x))})/${raw(A)}`]:['b/2',`${b}/2`],
   gy:['h/2',`${h}/2`]};
 }
 function draw(kind,p,r){
@@ -87,13 +87,15 @@ function draw(kind,p,r){
  }
  if(kind==='tube'||kind==='pipe'){
   const start=x+w, end=start-p.thickness*scale;
-  horizontal(end,start,110+10);
-  line((end+start)/2,120,265,218);text(265,235,`肉厚 t ${p.thickness} mm`);
+  const level=kind==='pipe'?110:110+(h-2*p.thickness*scale)/4;
+  horizontal(end,start,level);
+  line((end+start)/2,level,265,218);text(265,235,`肉厚 t ${p.thickness} mm`);
  }
  if(kind==='hBeam'||kind==='channel'){
   const tw=p.webThickness*scale,tf=p.flangeThickness*scale;
   const web=kind==='channel'?x:170-tw/2;
-  horizontal(web,web+tw,124);line(web+tw/2,124,83,220);text(83,239,`ウェブ ${p.webThickness} mm`);
+  const webLevel=110+(h-2*tf)/4;
+  horizontal(web,web+tw,webLevel);line(web+tw/2,webLevel,83,220);text(83,239,`ウェブ ${p.webThickness} mm`);
   line(x+w+8,y,x+w+8,y+tf);line(x+w+4,y,x+w+12,y);line(x+w+4,y+tf,x+w+12,y+tf);
   line(x+w+8,y+tf/2,267,31);text(265,22,`フランジ ${p.flangeThickness} mm`);
  }
@@ -102,11 +104,20 @@ function update(){
  const kind=$('shape').value,p=values[kind];
  const fields=[...$('fields').querySelectorAll('input')];
  for(const input of fields)p[input.name]=input.valueAsNumber;
- const valid=fields.every(input=>input.validity.valid)&&
-  (kind!=='pipe'||2*p.thickness<p.diameter)&&
-  (kind!=='tube'||2*p.thickness<Math.min(p.width,p.height))&&
-  (!presets[kind]||(p.webThickness<p.width&&2*p.flangeThickness<p.height));
- $('error').textContent=valid?'':'寸法を入力し、肉厚が外寸の半分未満、ウェブ厚が幅未満になるよう調整してください。';
+ const invalid=fields.find(input=>!input.validity.valid);
+ let error='';
+ if(invalid){
+  const [name,min,max]=inputs[invalid.name];
+  error=`${name}は ${min}〜${max} mm の範囲で入力してください。`;
+ }else if(kind==='pipe'&&2*p.thickness>=p.diameter){
+  error='肉厚は外径の半分未満にしてください。';
+ }else if(kind==='tube'&&2*p.thickness>=Math.min(p.width,p.height)){
+  error='肉厚は幅と高さのうち小さいほうの半分未満にしてください。';
+ }else if(presets[kind]&&(p.webThickness>=p.width||2*p.flangeThickness>=p.height)){
+  error='ウェブ厚は幅未満、フランジ厚は高さの半分未満にしてください。';
+ }
+ const valid=!error;
+ $('error').textContent=error;
  $('results').replaceChildren();
  $('transfer').hidden=!valid;
  if(!valid){$('drawing').replaceChildren();return;}
